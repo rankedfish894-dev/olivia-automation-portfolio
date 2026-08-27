@@ -38,3 +38,16 @@ The test data uses fictional phone numbers and event identifiers. No production 
 ## Production hardening checklist
 
 Before using a similar design with real data, add webhook signature verification, credential storage through n8n credentials, duplicate-event handling, rate-limit protection, retry and dead-letter behavior, structured logging, access controls, retention rules, privacy review, and an explicit human approval policy for sensitive requests.
+
+
+## Verified n8n test session
+
+The sanitized workflow was imported into the Tissuepaper n8n Cloud workspace and tested with fictional webhook requests. The first FAQ test exposed a field-mapping issue: the classifier assumed a normalized `message` field, while the simulated Twilio-style payload used `Body` and `From`. The workflow was hardened to accept common Twilio casing and to guard against missing message text before classification.
+
+| Test case | Input | Expected route | Observed result |
+|---|---|---|---|
+| Routine FAQ | `Body: How do I join the community?` | Automated FAQ response | HTTP 200; the corrected workflow completed and produced one item on the FAQ branch. |
+| Unknown question | `Body: Can you help me with a question outside the FAQ?` | Guild-leader escalation | HTTP 200; the corrected workflow completed without the previous classifier error and routed the request through the escalation branch. |
+| Invalid payload | No `Body` field | Validation error | HTTP 200; the corrected workflow completed without crashing and followed the validation path. |
+
+The workflow remains inactive. The test listener was used only for one-call webhook tests, and the payloads contained fictional phone numbers and message IDs. The current demo uses deterministic mock classification rather than a live LLM, Twilio account, or Google Sheets credential. Those integrations should be added only in a separate test environment.
