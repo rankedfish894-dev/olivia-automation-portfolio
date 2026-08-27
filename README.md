@@ -16,7 +16,7 @@ A reconstructed n8n workflow that receives a messaging event, validates and norm
 
 The screenshot below was captured from the recreated workflow in the Tissuepaper n8n workspace. It shows the visual, drag-and-drop workflow structure. The demo remains inactive and uses fictional data only.
 
-![Community Operations Automation Demo in n8n](screenshots/community-operations-n8n-canvas.png)
+![Community Operations Automation Demo in n8n](screenshots/community-operations-n8n-final.png)
 
 ## Start here
 
@@ -24,9 +24,10 @@ For the fastest recruiter review, open these files in order:
 
 1. [Community Operations case study](docs/community-operations-case-study.md) — the business problem, architecture, workflow stages, and interview explanation.
 2. [n8n workflow export](workflows/community-operations-demo.json) — the importable sanitized workflow.
-3. [Testing and limitations](docs/testing-and-limitations.md) — the test plan, verified test session, limitations, and production-hardening considerations.
-4. [Mock message fixtures](data/mock-messages.json) — the fictional inputs and expected routes.
-5. [Architecture diagram](diagrams/community-operations-architecture.png) — the original system overview.
+3. [Debugging case study](docs/debugging-case-study.md) — the failure, root cause, fix, and verified retest evidence.
+4. [Testing and limitations](docs/testing-and-limitations.md) — the test plan, verified test session, limitations, and production-hardening considerations.
+5. [Mock message fixtures](data/mock-messages.json) — the fictional inputs and expected routes.
+6. [Architecture diagram](diagrams/community-operations-architecture.png) — the original system overview.
 
 ## Repository contents
 
@@ -37,7 +38,8 @@ For the fastest recruiter review, open these files in order:
 | `docs/community-operations-case-study.md` | Business context, architecture, workflow stages, and interview explanation |
 | `docs/testing-and-limitations.md` | Test plan, expected results, limitations, and production-hardening checklist |
 | [`diagrams/community-operations-architecture.png`](diagrams/community-operations-architecture.png) | Original architecture diagram |
-| [`screenshots/community-operations-n8n-canvas.png`](screenshots/community-operations-n8n-canvas.png) | Screenshot captured from the recreated n8n workflow |
+| [`screenshots/community-operations-n8n-final.png`](screenshots/community-operations-n8n-final.png) | Clean screenshot captured from the final single-workflow n8n canvas |
+| [`docs/debugging-case-study.md`](docs/debugging-case-study.md) | Debugging incident, root cause, fix, and retest evidence |
 
 ## How to review the project
 
