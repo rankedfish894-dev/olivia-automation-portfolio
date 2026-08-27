@@ -85,3 +85,10 @@ The primary tools are **n8n, Twilio-style webhook events, Google Sheets-style re
 ## Honest scope statement
 
 This repository demonstrates the workflow architecture, data model, routing logic, tests, and documentation. It is not presented as a live production connection to Twilio or Google Sheets unless those integrations are explicitly configured and tested in a separate sandbox.
+
+
+## Verified demo execution
+
+The workflow was imported into the Tissuepaper n8n Cloud workspace and tested using fictional Twilio-style webhook payloads. The first execution exposed a realistic integration issue: provider payload field names did not match the classifier’s expected normalized field. The workflow was then corrected to map `Body`, `Message`, and `text` into a stable `message` field, map `From` into `sender`, and safely handle missing message content.
+
+The corrected workflow successfully returned HTTP 200 for a routine FAQ request, an unsupported question, and an invalid payload. The FAQ request reached the automated-response branch, the unsupported question reached the guild-leader escalation branch, and the invalid request reached the validation-error branch without crashing. This test session is evidence of a working sanitized demonstration, not a claim of a live production Twilio or Google Sheets deployment.
