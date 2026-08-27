@@ -1,0 +1,50 @@
+[
+  {
+    "name": "routine_competition_question",
+    "payload": {
+      "event_id": "evt_demo_001",
+      "source": "twilio-sandbox",
+      "from": "+234000000001",
+      "message": "How do I join the next competition?",
+      "received_at": "2026-08-27T10:00:00Z"
+    },
+    "expected_route": "approved_faq",
+    "expected_status": "automated_response"
+  },
+  {
+    "name": "onboarding_question",
+    "payload": {
+      "event_id": "evt_demo_002",
+      "source": "twilio-sandbox",
+      "from": "+234000000002",
+      "message": "I am new here. How do I get started?",
+      "received_at": "2026-08-27T10:05:00Z"
+    },
+    "expected_route": "approved_faq",
+    "expected_status": "automated_response"
+  },
+  {
+    "name": "unknown_question",
+    "payload": {
+      "event_id": "evt_demo_003",
+      "source": "twilio-sandbox",
+      "from": "+234000000003",
+      "message": "Can you explain the special exception for my situation?",
+      "received_at": "2026-08-27T10:10:00Z"
+    },
+    "expected_route": "guild_leader",
+    "expected_status": "human_escalation"
+  },
+  {
+    "name": "invalid_payload",
+    "payload": {
+      "event_id": "evt_demo_004",
+      "source": "twilio-sandbox",
+      "from": "+234000000004",
+      "message": "",
+      "received_at": "2026-08-27T10:15:00Z"
+    },
+    "expected_route": "error_log",
+    "expected_status": "validation_failed"
+  }
+]

@@ -1,0 +1,12 @@
+flowchart LR
+    A[Twilio test event] --> B[n8n Webhook]
+    B --> C[Validate required fields]
+    C -->|Valid| D[Normalize message JSON]
+    C -->|Invalid| E[Validation error log]
+    D --> F[Classify request]
+    F --> G{Approved routine FAQ?}
+    G -->|Yes| H[Prepare approved response]
+    G -->|No| I[Prepare guild-leader escalation]
+    H --> J[Update activity record]
+    I --> J
+    J --> K[Structured execution log]

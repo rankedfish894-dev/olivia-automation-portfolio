@@ -1,0 +1,187 @@
+{
+  "name": "Community Operations Automation Demo (Sanitized)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "community-message-demo",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Twilio Webhook (Demo)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "community-message-demo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\nconst message = String(body.message ?? '').trim();\nconst eventId = String(body.event_id ?? `demo_${Date.now()}`);\nif (!message) {\n  return [{ json: { valid: false, event_id: eventId, error: 'Message is required', status: 'validation_failed' } }];\n}\nreturn [{ json: {\n  valid: true,\n  event_id: eventId,\n  source: body.source ?? 'twilio-sandbox',\n  sender: body.from ?? '+234000000000',\n  message,\n  received_at: body.received_at ?? new Date().toISOString()\n} }];"
+      },
+      "id": "2",
+      "name": "Validate and Normalize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.valid }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "id": "3",
+      "name": "Valid Payload?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.message.toLowerCase();\nlet requestType = 'unknown';\nlet confidence = 0.42;\nlet response = '';\nif (text.includes('join') || text.includes('competition') || text.includes('schedule')) {\n  requestType = 'competition_info';\n  confidence = 0.96;\n  response = 'The next competition schedule will be shared by the guild leadership team. Please check the latest community announcement.';\n} else if (text.includes('welcome') || text.includes('onboard') || text.includes('start')) {\n  requestType = 'onboarding';\n  confidence = 0.94;\n  response = 'Welcome. A guild leader will share the onboarding steps and community guidelines with you.';\n} else if (text.includes('rule') || text.includes('moderation')) {\n  requestType = 'moderation';\n  confidence = 0.91;\n  response = 'Your request has been recorded and will be reviewed by a guild leader.';\n}\nconst knownRoutineFaq = confidence >= 0.9 && ['competition_info', 'onboarding'].includes(requestType);\nreturn [{ json: { ...$json, request_type: requestType, confidence, known_routine_faq: knownRoutineFaq, needs_human: !knownRoutineFaq, response: knownRoutineFaq ? response : null } }];"
+      },
+      "id": "4",
+      "name": "Classify Request (Mock AI)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.known_routine_faq }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "id": "5",
+      "name": "Known Routine FAQ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1140, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "automated_response",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "approved_faq",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6",
+      "name": "Prepare FAQ Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1370, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "human_escalation",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "guild_leader",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "escalation_reason",
+              "value": "Unknown or unsupported question",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7",
+      "name": "Prepare Guild Leader Escalation",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1370, 380]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "validation_failed",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "error_log",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8",
+      "name": "Prepare Validation Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [920, 500]
+    }
+  ],
+  "connections": {
+    "Twilio Webhook (Demo)": {
+      "main": [[{"node": "Validate and Normalize", "type": "main", "index": 0}]]
+    },
+    "Validate and Normalize": {
+      "main": [[{"node": "Valid Payload?", "type": "main", "index": 0}]]
+    },
+    "Valid Payload?": {
+      "main": [
+        [{"node": "Classify Request (Mock AI)", "type": "main", "index": 0}],
+        [{"node": "Prepare Validation Error", "type": "main", "index": 0}]
+      ]
+    },
+    "Classify Request (Mock AI)": {
+      "main": [[{"node": "Known Routine FAQ?", "type": "main", "index": 0}]]
+    },
+    "Known Routine FAQ?": {
+      "main": [
+        [{"node": "Prepare FAQ Response", "type": "main", "index": 0}],
+        [{"node": "Prepare Guild Leader Escalation", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "sanitized-demo-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
