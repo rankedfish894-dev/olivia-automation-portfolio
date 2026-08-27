@@ -12,6 +12,22 @@ A reconstructed n8n workflow that receives a messaging event, validates and norm
 
 **Demonstrated capabilities:** webhook handling, data transformation, conditional routing, human-in-the-loop escalation, validation, error paths, documentation, and test design.
 
+## Workflow preview
+
+The screenshot below was captured from the recreated workflow in the Tissuepaper n8n workspace. It shows the visual, drag-and-drop workflow structure. The demo remains inactive and uses fictional data only.
+
+![Community Operations Automation Demo in n8n](screenshots/community-operations-n8n-canvas.png)
+
+## Start here
+
+For the fastest recruiter review, open these files in order:
+
+1. [Community Operations case study](docs/community-operations-case-study.md) — the business problem, architecture, workflow stages, and interview explanation.
+2. [n8n workflow export](workflows/community-operations-demo.json) — the importable sanitized workflow.
+3. [Testing and limitations](docs/testing-and-limitations.md) — the test plan, verified test session, limitations, and production-hardening considerations.
+4. [Mock message fixtures](data/mock-messages.json) — the fictional inputs and expected routes.
+5. [Architecture diagram](diagrams/community-operations-architecture.png) — the original system overview.
+
 ## Repository contents
 
 | Path | Description |
@@ -20,12 +36,12 @@ A reconstructed n8n workflow that receives a messaging event, validates and norm
 | `data/mock-messages.json` | Fictional test fixtures and expected routing outcomes |
 | `docs/community-operations-case-study.md` | Business context, architecture, workflow stages, and interview explanation |
 | `docs/testing-and-limitations.md` | Test plan, expected results, limitations, and production-hardening checklist |
-| `diagrams/` | Original architecture diagrams will be added here |
-| `screenshots/` | Screenshots from the recreated demo will be added here |
+| [`diagrams/community-operations-architecture.png`](diagrams/community-operations-architecture.png) | Original architecture diagram |
+| [`screenshots/community-operations-n8n-canvas.png`](screenshots/community-operations-n8n-canvas.png) | Screenshot captured from the recreated n8n workflow |
 
 ## How to review the project
 
-Read the case study first, then inspect the workflow export and mock fixtures. The workflow can be imported into a test n8n instance and exercised with the sample payloads. The test and limitations document explains what is implemented, what is simulated, and what would be required before production use.
+Read the case study first, then use the direct links in the **Start here** section to inspect the screenshot, workflow export, mock fixtures, and testing evidence. The workflow can be imported into a test n8n instance and exercised with the sample payloads. The testing document explains what is implemented, what is simulated, and what would be required before production use.
 
 ## Data and safety statement
 
