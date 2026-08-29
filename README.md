@@ -1,12 +1,12 @@
 # Olivia Olalere — Workflow Automation Portfolio
 
-This repository contains sanitized demonstrations of workflow automation and AI-assisted integrations built for portfolio and interview purposes.
+I built this portfolio to showcase sanitized demonstrations of workflow automation and AI-assisted integrations for interviews and professional opportunities.
 
 ## Portfolio projects
 
 ### 1. Community Operations Automation Stack
 
-A reconstructed n8n workflow that receives a messaging event, validates and normalizes the payload, classifies the request, routes approved routine FAQs to an automated-response path, escalates unsupported questions to a guild leader, and records a structured outcome.
+I reconstructed an n8n workflow that receives a messaging event, validates and normalizes the payload, classifies the request, routes approved routine FAQs to an automated-response path, escalates unsupported questions to a guild leader, and records a structured outcome.
 
 **Core technologies:** n8n, Twilio-style webhook events, Google Sheets-compatible records, JSON, JavaScript, and an optional Gemini API classification step.
 
@@ -14,7 +14,7 @@ A reconstructed n8n workflow that receives a messaging event, validates and norm
 
 ### 2. Reliable Customer Data Sync Automation
 
-A privacy-safe scheduled synchronization workflow that fetches paginated source records, validates and normalizes them, performs idempotent CRM-style upserts, handles a simulated transient retry, and generates an execution summary.
+I built a privacy-safe scheduled synchronization workflow that fetches paginated source records, validates and normalizes them, performs idempotent CRM-style upserts, handles a simulated transient retry, and generates an execution summary.
 
 **Core technologies:** n8n, scheduled triggers, JSON fixtures, JavaScript, Python, schema validation, idempotency, and synthetic CRM records.
 

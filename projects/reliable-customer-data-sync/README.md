@@ -2,15 +2,15 @@
 
 ## Portfolio status
 
-This is a **sanitized, offline portfolio reconstruction** of a scheduled API-to-CRM synchronization workflow. It uses fictional records, local JSON fixtures, and deterministic logic. It does not connect to a real API, CRM, n8n Cloud workspace, customer account, or production dataset.
+I built this as a **sanitized, offline portfolio project** demonstrating a scheduled API-to-CRM synchronization workflow. I use fictional records, local JSON fixtures, and deterministic logic so the project does not connect to a real API, CRM, n8n Cloud workspace, customer account, or production dataset.
 
 ## Business problem
 
 Teams often need to keep a CRM aligned with records from an external lead or customer system. A reliable sync must fetch every page, validate the response, normalize provider-specific fields, avoid duplicate records, distinguish new from changed records, and produce an execution summary that an operator can review.
 
-## Proposed solution
+## My solution
 
-The workflow runs once per day, fetches paginated source records, validates required fields, normalizes them into a stable CRM schema, performs idempotent upserts, and reports created, updated, unchanged, rejected, retried, and failed records.
+I designed the workflow to run once per day, fetch paginated source records, validate required fields, normalize them into a stable CRM schema, perform idempotent upserts, and report created, updated, unchanged, rejected, retried, and failed records.
 
 ```mermaid
 flowchart LR
@@ -44,7 +44,7 @@ From this directory, run:
 python3 scripts/test_sync.py
 ```
 
-The test harness verifies pagination, one simulated transient retry, creation of new records, updating a changed record, unchanged records on an idempotent rerun, rejection of an invalid record, and the absence of final failures. Retry behavior is intentionally test-harness-only because the exported workflow uses local mock pages rather than a live API request node.
+My test harness verifies pagination, one simulated transient retry, creation of new records, updating a changed record, unchanged records on an idempotent rerun, rejection of an invalid record, and the absence of final failures. Retry behavior is intentionally test-harness-only because my exported workflow uses local mock pages rather than a live API request node.
 
 Expected output includes:
 
@@ -69,7 +69,7 @@ PASS  invalid_record
 
 ## Production hardening
 
-Before using a similar workflow with real data, add authenticated API requests, secret storage through the automation platform’s credential manager, durable idempotency storage, pagination limits, timeouts, exponential backoff, dead-letter handling, structured logs, alerting, access controls, retention rules, schema versioning, and a reconciliation process for records deleted or archived at the source.
+Before I would use a similar workflow with real data, I would add authenticated API requests, secret storage through the automation platform’s credential manager, durable idempotency storage, pagination limits, timeouts, exponential backoff, dead-letter handling, structured logs, alerting, access controls, retention rules, schema versioning, and a reconciliation process for records deleted or archived at the source.
 
 ## Interview explanation
 
