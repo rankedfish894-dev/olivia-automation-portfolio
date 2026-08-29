@@ -35,6 +35,7 @@ flowchart LR
 | `docs/architecture.png` | Rendered architecture overview |
 | `docs/offline-test-results.png` | Offline test-result screenshot |
 | `docs/sync-run-summary.png` | Synthetic execution-summary screenshot |
+| `docs/n8n-canvas-screenshot.webp` | Screenshot of the isolated n8n canvas using mock data only |
 
 ## Verify safely offline
 
@@ -88,3 +89,9 @@ Before I would use a similar workflow with real data, I would add authenticated 
 ### Sample run summary
 
 ![Synthetic synchronization run summary](docs/sync-run-summary.png)
+
+### n8n canvas
+
+![Isolated n8n canvas for the customer data sync workflow](docs/n8n-canvas-screenshot.webp)
+
+This screenshot was captured from the isolated `notfirstname` n8n workspace. The workflow uses mock data only and is not connected to a live API, CRM, or customer dataset.
