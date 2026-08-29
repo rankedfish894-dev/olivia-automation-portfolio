@@ -12,6 +12,7 @@ The demo verifies that the workflow can validate inbound messages, classify supp
 | Onboarding question | Message contains “new” or “started” | `approved_faq` route and `automated_response` status |
 | Unknown question | Message does not match an approved routine category | `guild_leader` route and `human_escalation` status |
 | Invalid payload | Required message field is empty | `error_log` route and `validation_failed` status |
+| Duplicate event | A previously processed `event_id` is received again | `duplicate_log` route and `duplicate_ignored` status; no second response |
 
 ## Reliability behaviors demonstrated
 
@@ -19,11 +20,21 @@ The workflow uses a stable event identifier, required-field validation, explicit
 
 ## Current limitations
 
-The current export uses a deterministic mock classifier so that the repository can be tested without credentials or paid API calls. It does not send real WhatsApp messages, write to a live Google Sheet, or call Gemini. Those integrations can be added later in a sandbox using restricted credentials.
+The current export uses a deterministic mock classifier and a demo-only duplicate-event guard so that the repository can be tested without credentials or paid API calls. It does not send real WhatsApp messages, write to a live Google Sheet, or call Gemini. Those integrations can be added later in a sandbox using restricted credentials.
 
 The mock classifier is intentionally narrow and keyword-based. In a live implementation, the classification step would use a structured Gemini response or another approved model, followed by schema validation, confidence thresholds, approved-answer retrieval, and human escalation for uncertain cases.
 
 The test data uses fictional phone numbers and event identifiers. No production member information should be added to this repository.
+
+## Offline regression test
+
+Run the self-contained test harness from the repository root:
+
+```bash
+python3 scripts/test_workflow.py
+```
+
+The harness reads only `data/mock-messages.json`, uses synthetic payloads, and verifies the expected route and status for each fixture plus a repeated event ID. It does not contact n8n Cloud or any external integration.
 
 ## Manual n8n test procedure
 
@@ -34,6 +45,7 @@ The test data uses fictional phone numbers and event identifiers. No production 
 5. Inspect the output of **Classify Request (Mock AI)** and the final routing node.
 6. Repeat the procedure for all four fixtures.
 7. Confirm that each observed route and status matches the expected result in the fixture file.
+8. To test idempotency, submit the same event ID twice and confirm that the second event follows the duplicate-log path without sending a second response.
 
 ## Production hardening checklist
 

@@ -46,5 +46,37 @@
     },
     "expected_route": "error_log",
     "expected_status": "validation_failed"
+  },
+  {
+    "name": "onboarding_new_only",
+    "payload": {
+      "event_id": "evt_demo_005",
+      "from": "+234000000005",
+      "message": "I am new here",
+      "received_at": "2026-08-27T10:20:00Z"
+    },
+    "expected_route": "approved_faq",
+    "expected_status": "automated_response"
+  },
+  {
+    "name": "missing_message_field",
+    "payload": {
+      "event_id": "evt_demo_006",
+      "from": "+234000000006",
+      "received_at": "2026-08-27T10:25:00Z"
+    },
+    "expected_route": "error_log",
+    "expected_status": "validation_failed"
+  },
+  {
+    "name": "unsupported_request",
+    "payload": {
+      "event_id": "evt_demo_007",
+      "from": "+234000000007",
+      "message": "Can I change the community constitution?",
+      "received_at": "2026-08-27T10:30:00Z"
+    },
+    "expected_route": "guild_leader",
+    "expected_status": "human_escalation"
   }
 ]

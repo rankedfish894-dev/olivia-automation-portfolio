@@ -12,7 +12,10 @@
       "name": "Twilio Webhook (Demo)",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [240, 300],
+      "position": [
+        240,
+        300
+      ],
       "webhookId": "community-message-demo"
     },
     {
@@ -23,7 +26,23 @@
       "name": "Validate and Normalize",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const store = $getWorkflowStaticData('global');\nstore.processed_event_ids = store.processed_event_ids ?? {};\nconst eventId = String($json.event_id ?? '');\nconst duplicate = Boolean(eventId && store.processed_event_ids[eventId]);\nif (eventId && !duplicate) store.processed_event_ids[eventId] = new Date().toISOString();\nreturn [{ json: { ...$json, duplicate, status: duplicate ? 'duplicate_ignored' : $json.status } }];"
+      },
+      "id": "9",
+      "name": "Detect Duplicate Event (Demo)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        590,
+        300
+      ]
     },
     {
       "parameters": {
@@ -40,17 +59,23 @@
       "name": "Valid Payload?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [700, 300]
+      "position": [
+        700,
+        300
+      ]
     },
     {
       "parameters": {
-        "jsCode": "const text = String($json.message ?? '').trim().toLowerCase();\nlet requestType = 'unknown';\nlet confidence = 0.42;\nlet response = '';\nif (text.includes('join') || text.includes('competition') || text.includes('schedule')) {\n  requestType = 'competition_info';\n  confidence = 0.96;\n  response = 'The next competition schedule will be shared by the guild leadership team. Please check the latest community announcement.';\n} else if (text.includes('welcome') || text.includes('onboard') || text.includes('start')) {\n  requestType = 'onboarding';\n  confidence = 0.94;\n  response = 'Welcome. A guild leader will share the onboarding steps and community guidelines with you.';\n} else if (text.includes('rule') || text.includes('moderation')) {\n  requestType = 'moderation';\n  confidence = 0.91;\n  response = 'Your request has been recorded and will be reviewed by a guild leader.';\n}\nconst knownRoutineFaq = confidence >= 0.9 && ['competition_info', 'onboarding'].includes(requestType);\nreturn [{ json: { ...$json, request_type: requestType, confidence, known_routine_faq: knownRoutineFaq, needs_human: !knownRoutineFaq, response: knownRoutineFaq ? response : null } }];"
+        "jsCode": "const text = String($json.message ?? '').trim().toLowerCase();\nlet requestType = 'unknown';\nlet confidence = 0.42;\nlet response = '';\nif (text.includes('join') || text.includes('competition') || text.includes('schedule')) {\n  requestType = 'competition_info';\n  confidence = 0.96;\n  response = 'The next competition schedule will be shared by the guild leadership team. Please check the latest community announcement.';\n} else if (text.includes('welcome') || text.includes('onboard') || text.includes('onboarding') || text.includes('start') || text.includes('new')) {\n  requestType = 'onboarding';\n  confidence = 0.94;\n  response = 'Welcome. A guild leader will share the onboarding steps and community guidelines with you.';\n} else if (text.includes('rule') || text.includes('moderation')) {\n  requestType = 'moderation';\n  confidence = 0.91;\n  response = 'Your request has been recorded and will be reviewed by a guild leader.';\n}\nconst knownRoutineFaq = confidence >= 0.9 && ['competition_info', 'onboarding'].includes(requestType);\nreturn [{ json: { ...$json, request_type: requestType, confidence, known_routine_faq: knownRoutineFaq, needs_human: !knownRoutineFaq, response: knownRoutineFaq ? response : null } }];"
       },
       "id": "4",
       "name": "Classify Request (Mock AI)",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [920, 300]
+      "position": [
+        920,
+        300
+      ]
     },
     {
       "parameters": {
@@ -67,14 +92,27 @@
       "name": "Known Routine FAQ?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [1140, 300]
+      "position": [
+        1140,
+        300
+      ]
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "1", "name": "status", "value": "automated_response", "type": "string" },
-            { "id": "2", "name": "route", "value": "approved_faq", "type": "string" }
+            {
+              "id": "1",
+              "name": "status",
+              "value": "automated_response",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "approved_faq",
+              "type": "string"
+            }
           ]
         },
         "options": {}
@@ -83,15 +121,53 @@
       "name": "Prepare FAQ Response",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [1370, 220]
+      "position": [
+        1370,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.duplicate }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "id": "10",
+      "name": "Duplicate Event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        810,
+        300
+      ]
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "1", "name": "status", "value": "human_escalation", "type": "string" },
-            { "id": "2", "name": "route", "value": "guild_leader", "type": "string" },
-            { "id": "3", "name": "escalation_reason", "value": "Unknown or unsupported question", "type": "string" }
+            {
+              "id": "1",
+              "name": "status",
+              "value": "human_escalation",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "guild_leader",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "escalation_reason",
+              "value": "Unknown or unsupported question",
+              "type": "string"
+            }
           ]
         },
         "options": {}
@@ -100,14 +176,27 @@
       "name": "Prepare Guild Leader Escalation",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [1370, 380]
+      "position": [
+        1370,
+        380
+      ]
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "1", "name": "status", "value": "validation_failed", "type": "string" },
-            { "id": "2", "name": "route", "value": "error_log", "type": "string" }
+            {
+              "id": "1",
+              "name": "status",
+              "value": "validation_failed",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "error_log",
+              "type": "string"
+            }
           ]
         },
         "options": {}
@@ -116,19 +205,152 @@
       "name": "Prepare Validation Error",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [920, 500]
+      "position": [
+        920,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "duplicate_ignored",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "route",
+              "value": "duplicate_log",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "escalation_reason",
+              "value": "Duplicate event_id received; no second response sent",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11",
+      "name": "Prepare Duplicate Event",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        500
+      ]
     }
   ],
   "connections": {
-    "Twilio Webhook (Demo)": { "main": [[{ "node": "Validate and Normalize", "type": "main", "index": 0 }]] },
-    "Validate and Normalize": { "main": [[{ "node": "Valid Payload?", "type": "main", "index": 0 }]] },
-    "Valid Payload?": { "main": [[{ "node": "Classify Request (Mock AI)", "type": "main", "index": 0 }], [{ "node": "Prepare Validation Error", "type": "main", "index": 0 }]] },
-    "Classify Request (Mock AI)": { "main": [[{ "node": "Known Routine FAQ?", "type": "main", "index": 0 }]] },
-    "Known Routine FAQ?": { "main": [[{ "node": "Prepare FAQ Response", "type": "main", "index": 0 }], [{ "node": "Prepare Guild Leader Escalation", "type": "main", "index": 0 }]] }
+    "Twilio Webhook (Demo)": {
+      "main": [
+        [
+          {
+            "node": "Validate and Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and Normalize": {
+      "main": [
+        [
+          {
+            "node": "Detect Duplicate Event (Demo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detect Duplicate Event (Demo)": {
+      "main": [
+        [
+          {
+            "node": "Duplicate Event?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate Event?": {
+      "main": [
+        [
+          {
+            "node": "Valid Payload?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Duplicate Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Payload?": {
+      "main": [
+        [
+          {
+            "node": "Classify Request (Mock AI)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Validation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Request (Mock AI)": {
+      "main": [
+        [
+          {
+            "node": "Known Routine FAQ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known Routine FAQ?": {
+      "main": [
+        [
+          {
+            "node": "Prepare FAQ Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Guild Leader Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
   "active": false,
   "settings": {},
-  "versionId": "sanitized-demo-v2",
-  "meta": { "templateCredsSetupCompleted": false },
+  "versionId": "sanitized-demo-v3",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
   "tags": []
 }
