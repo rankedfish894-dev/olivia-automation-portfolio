@@ -1,8 +1,8 @@
 # Test Session Notes
 
-- Authenticated n8n Cloud workspace: Tissuepaper.
+- My authenticated n8n Cloud workspace: Tissuepaper.
 - Workspace instance URL: https://tissuepaper.app.n8n.cloud
-- Imported workflow: Community Operations Automation Demo (Sanitized).
+- I imported the Community Operations Automation Demo (Sanitized) workflow.
 - Import method: n8n Actions > Import > From URL.
 - Public source URL: https://raw.githubusercontent.com/rankedfish894-dev/olivia-automation-portfolio/main/workflows/community-operations-demo.json
 - Visible nodes include Twilio Webhook (Demo), Validate and Normalize, Valid Payload?, Classify Request (Mock AI), Known Routine FAQ?, Prepare FAQ Response, Prepare Guild Leader Escalation, and Prepare Validation Error.

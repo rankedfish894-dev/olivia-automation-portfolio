@@ -31,7 +31,7 @@ The classifier was also made defensive by converting the normalized message to a
 
 ## Retest evidence
 
-After the correction, the workflow was imported into a clean n8n workflow and exercised with fictional payloads.
+After the correction, I imported the workflow into a clean n8n workflow and exercised it with fictional payloads.
 
 | Test | Expected behavior | Result |
 |---|---|---|
