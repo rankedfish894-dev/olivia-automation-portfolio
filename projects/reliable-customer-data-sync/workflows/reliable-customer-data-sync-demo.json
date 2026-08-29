@@ -1,0 +1,21 @@
+{
+  "name": "Reliable Customer Data Sync Demo (Sanitized)",
+  "nodes": [
+    {"parameters": {"rule": {"interval": [{"field": "hours", "hoursInterval": 24}]}}, "id": "1", "name": "Daily Sync Schedule", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1.2, "position": [240, 300]},
+    {"parameters": {"jsCode": "const pages = [\n  { page: 1, total_pages: 2, records: [\n    { id: 'lead_001', email: 'amara.okafor@example.test', name: 'Amara Okafor', company: 'Riverstone Labs', status: 'qualified', updated_at: '2026-08-28T09:00:00Z' },\n    { id: 'lead_002', email: 'ben.ade@example.test', name: 'Ben Ade', company: 'Northstar Works', status: 'new', updated_at: '2026-08-28T09:05:00Z' }\n  ]},\n  { page: 2, total_pages: 2, records: [\n    { id: 'lead_003', email: 'chioma.eze@example.test', name: 'Chioma Eze', company: 'Brightpath Studio', status: 'contacted', updated_at: '2026-08-28T09:10:00Z' },\n    { id: 'lead_004', email: 'daniel.obi@example.test', name: 'Daniel Obi', company: 'Coastline Digital', status: 'new', updated_at: '2026-08-28T09:15:00Z' }\n  ]}\n];\nreturn pages.flatMap(page => page.records.map(record => ({ json: { ...record, page: page.page, total_pages: page.total_pages } })));"}, "id": "2", "name": "Fetch Mock API Pages", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [480, 300]},
+    {"parameters": {"jsCode": "const required = ['id', 'email', 'name', 'company', 'status', 'updated_at'];\nconst rejected = [];\nconst valid = [];\nfor (const item of $input.all()) {\n  const record = item.json;\n  if (required.some(field => !String(record[field] ?? '').trim())) rejected.push({ json: { ...record, sync_status: 'rejected', rejection_reason: 'Missing required field' } });\n  else valid.push({ json: { external_id: record.id, email: record.email.trim().toLowerCase(), full_name: record.name.trim(), company_name: record.company.trim(), lifecycle_status: record.status.trim().toLowerCase(), source_updated_at: record.updated_at } });\n}\nreturn [...valid, ...rejected];"}, "id": "3", "name": "Validate and Normalize Records", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [720, 300]},
+    {"parameters": {"jsCode": "const store = $getWorkflowStaticData('global');\nstore.crm_records = store.crm_records ?? {};\nconst output = [];\nfor (const item of $input.all()) {\n  const record = item.json;\n  if (record.sync_status === 'rejected') { output.push({ json: record }); continue; }\n  const existing = store.crm_records[record.external_id];\n  const status = existing ? (JSON.stringify(existing) === JSON.stringify(record) ? 'unchanged' : 'updated') : 'created';\n  store.crm_records[record.external_id] = record;\n  output.push({ json: { ...record, sync_status: status } });\n}\nreturn output;"}, "id": "4", "name": "Idempotent CRM Upsert (Demo)", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [960, 300]},
+    {"parameters": {"jsCode": "const items = $input.all();\nconst summary = { fetched: items.length, created: 0, updated: 0, unchanged: 0, rejected: 0, retries: 0, final_failures: 0 };\nfor (const item of items) { const status = item.json.sync_status; if (status in summary) summary[status] += 1; }\nreturn [{ json: { ...summary, completed_at: new Date().toISOString(), project: 'reliable-customer-data-sync-demo' } }];"}, "id": "5", "name": "Generate Sync Summary", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [1200, 300]}
+  ],
+  "connections": {
+    "Daily Sync Schedule": {"main": [[{"node": "Fetch Mock API Pages", "type": "main", "index": 0}]]},
+    "Fetch Mock API Pages": {"main": [[{"node": "Validate and Normalize Records", "type": "main", "index": 0}]]},
+    "Validate and Normalize Records": {"main": [[{"node": "Idempotent CRM Upsert (Demo)", "type": "main", "index": 0}]]},
+    "Idempotent CRM Upsert (Demo)": {"main": [[{"node": "Generate Sync Summary", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "sanitized-sync-demo-v1",
+  "meta": {"templateCredsSetupCompleted": false},
+  "tags": []
+}

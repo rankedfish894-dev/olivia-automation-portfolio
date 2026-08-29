@@ -2,15 +2,25 @@
 
 This repository contains sanitized demonstrations of workflow automation and AI-assisted integrations built for portfolio and interview purposes.
 
-## Featured project
+## Portfolio projects
 
-### Community Operations Automation Stack
+### 1. Community Operations Automation Stack
 
 A reconstructed n8n workflow that receives a messaging event, validates and normalizes the payload, classifies the request, routes approved routine FAQs to an automated-response path, escalates unsupported questions to a guild leader, and records a structured outcome.
 
 **Core technologies:** n8n, Twilio-style webhook events, Google Sheets-compatible records, JSON, JavaScript, and an optional Gemini API classification step.
 
 **Demonstrated capabilities:** webhook handling, data transformation, conditional routing, human-in-the-loop escalation, validation, error paths, documentation, and test design.
+
+### 2. Reliable Customer Data Sync Automation
+
+A privacy-safe scheduled synchronization workflow that fetches paginated source records, validates and normalizes them, performs idempotent CRM-style upserts, handles a simulated transient retry, and generates an execution summary.
+
+**Core technologies:** n8n, scheduled triggers, JSON fixtures, JavaScript, Python, schema validation, idempotency, and synthetic CRM records.
+
+**Demonstrated capabilities:** scheduled execution, pagination, data transformation, record reconciliation, create/update/unchanged classification, rejection handling, retry design, offline regression testing, and operational reporting.
+
+[Open the synchronization project](projects/reliable-customer-data-sync/README.md)
 
 ## Workflow preview
 
@@ -28,6 +38,7 @@ For the fastest recruiter review, open these files in order:
 4. [Testing and limitations](docs/testing-and-limitations.md) — the test plan, verified test session, limitations, and production-hardening considerations.
 5. [Mock message fixtures](data/mock-messages.json) — the fictional inputs and expected routes.
 6. [Architecture diagram](diagrams/community-operations-architecture.png) — the original system overview.
+7. [Reliable Customer Data Sync project](projects/reliable-customer-data-sync/README.md) — the scheduled API-to-CRM synchronization case study.
 
 ## Verify safely offline
 

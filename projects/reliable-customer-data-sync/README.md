@@ -1,0 +1,72 @@
+# Reliable Customer Data Sync Automation
+
+## Portfolio status
+
+This is a **sanitized, offline portfolio reconstruction** of a scheduled API-to-CRM synchronization workflow. It uses fictional records, local JSON fixtures, and deterministic logic. It does not connect to a real API, CRM, n8n Cloud workspace, customer account, or production dataset.
+
+## Business problem
+
+Teams often need to keep a CRM aligned with records from an external lead or customer system. A reliable sync must fetch every page, validate the response, normalize provider-specific fields, avoid duplicate records, distinguish new from changed records, and produce an execution summary that an operator can review.
+
+## Proposed solution
+
+The workflow runs once per day, fetches paginated source records, validates required fields, normalizes them into a stable CRM schema, performs idempotent upserts, and reports created, updated, unchanged, rejected, retried, and failed records.
+
+```mermaid
+flowchart LR
+    A[Daily schedule] --> B[Fetch paginated API]
+    B --> C[Validate and normalize]
+    C --> D{Valid record?}
+    D -->|Yes| E[Idempotent CRM upsert]
+    D -->|No| F[Reject and log reason]
+    E --> G[Generate sync summary]
+    F --> G
+```
+
+## Repository contents
+
+| Path | Purpose |
+|---|---|
+| `workflows/reliable-customer-data-sync-demo.json` | Importable sanitized n8n workflow export |
+| `data/mock-api-pages.json` | Two-page synthetic API response with ten fictional records |
+| `scripts/test_sync.py` | Offline regression harness with no credentials required |
+| `docs/architecture-and-interview-notes.md` | Design explanation and interview talking points |
+
+## Verify safely offline
+
+From this directory, run:
+
+```bash
+python3 scripts/test_sync.py
+```
+
+The test harness verifies pagination, one simulated transient retry, creation of new records, updating a changed record, unchanged records on an idempotent rerun, rejection of an invalid record, and the absence of final failures.
+
+Expected output includes:
+
+```text
+PASS  initial_sync
+PASS  idempotent_rerun
+PASS  invalid_record
+```
+
+## Implemented versus simulated
+
+| Capability | Status |
+|---|---|
+| Daily schedule structure | Implemented in the n8n export |
+| Paginated source retrieval | Demonstrated with local mock pages |
+| Schema validation and normalization | Implemented |
+| Idempotent upsert behavior | Implemented with demo static data / offline mock store |
+| Retry behavior | Simulated in the offline harness |
+| CRM persistence | Simulated; no live CRM is connected |
+| External API authentication | Intentionally excluded |
+| Customer/member data | Fictional test data only |
+
+## Production hardening
+
+Before using a similar workflow with real data, add authenticated API requests, secret storage through the automation platform’s credential manager, durable idempotency storage, pagination limits, timeouts, exponential backoff, dead-letter handling, structured logs, alerting, access controls, retention rules, schema versioning, and a reconciliation process for records deleted or archived at the source.
+
+## Interview explanation
+
+> I designed a scheduled synchronization workflow that treats the source API and CRM as separate systems with an explicit internal contract. The workflow validates and normalizes every record before an idempotent upsert. It distinguishes created, updated, unchanged, and rejected records, handles a transient page-fetch failure through retry logic, and produces a summary for operational review. The repository is intentionally offline and synthetic so the design can be demonstrated without connecting to customer data or exposing credentials.

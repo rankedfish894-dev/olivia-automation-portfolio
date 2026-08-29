@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "total_pages": 2,
+      "records": [
+        {"id": "lead_001", "email": "amara.okafor@example.test", "name": "Amara Okafor", "company": "Riverstone Labs", "status": "qualified", "updated_at": "2026-08-28T09:00:00Z"},
+        {"id": "lead_002", "email": "ben.ade@example.test", "name": "Ben Ade", "company": "Northstar Works", "status": "new", "updated_at": "2026-08-28T09:05:00Z"},
+        {"id": "lead_003", "email": "chioma.eze@example.test", "name": "Chioma Eze", "company": "Brightpath Studio", "status": "contacted", "updated_at": "2026-08-28T09:10:00Z"},
+        {"id": "lead_004", "email": "daniel.obi@example.test", "name": "Daniel Obi", "company": "Coastline Digital", "status": "new", "updated_at": "2026-08-28T09:15:00Z"},
+        {"id": "lead_005", "email": "elena.musa@example.test", "name": "Elena Musa", "company": "Kite & Co", "status": "qualified", "updated_at": "2026-08-28T09:20:00Z"}
+      ]
+    },
+    {
+      "page": 2,
+      "total_pages": 2,
+      "records": [
+        {"id": "lead_006", "email": "femi.bello@example.test", "name": "Femi Bello", "company": "Harbor Systems", "status": "new", "updated_at": "2026-08-28T09:25:00Z"},
+        {"id": "lead_007", "email": "grace.umo@example.test", "name": "Grace Umo", "company": "Maple Street AI", "status": "qualified", "updated_at": "2026-08-28T09:30:00Z"},
+        {"id": "lead_008", "email": "hassan.ali@example.test", "name": "Hassan Ali", "company": "Openfield Retail", "status": "new", "updated_at": "2026-08-28T09:35:00Z"},
+        {"id": "lead_009", "email": "ifeoma.ugo@example.test", "name": "Ifeoma Ugo", "company": "Sunward Health", "status": "contacted", "updated_at": "2026-08-28T09:40:00Z"},
+        {"id": "lead_010", "email": "james.adebayo@example.test", "name": "James Adebayo", "company": "Lantern Finance", "status": "qualified", "updated_at": "2026-08-28T09:45:00Z"}
+      ]
+    }
+  ]
+}
