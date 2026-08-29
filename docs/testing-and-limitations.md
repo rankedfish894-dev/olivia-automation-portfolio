@@ -16,7 +16,7 @@ The demo verifies that the workflow can validate inbound messages, classify supp
 
 ## Reliability behaviors demonstrated
 
-The workflow uses a stable event identifier, required-field validation, explicit status values, a human escalation route, and a separate validation-error path. These behaviors make the result easier to inspect and maintain than a single unvalidated AI prompt followed by an automatic reply.
+The workflow uses a stable event identifier, required-field validation, explicit status values, a human escalation route, and a separate validation-error path. Google Sheets/member-activity logging is represented as a proposed output contract; no live sheet or member record is written by the exported workflow. These behaviors make the result easier to inspect and maintain than a single unvalidated AI prompt followed by an automatic reply.
 
 ## Current limitations
 

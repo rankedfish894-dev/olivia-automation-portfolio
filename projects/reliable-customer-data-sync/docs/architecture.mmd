@@ -1,0 +1,18 @@
+flowchart LR
+    A[Daily schedule] --> B[Fetch mock API pages]
+    B --> C[Validate and normalize records]
+    C --> D{Required fields valid?}
+    D -->|Yes| E[Idempotent CRM upsert]
+    D -->|No| F[Reject record and log reason]
+    E --> G[Generate sync summary]
+    F --> G
+    G --> H[Operator review]
+
+    classDef trigger fill:#0f766e,color:#fff,stroke:#0f766e
+    classDef process fill:#e0f2fe,color:#0c4a6e,stroke:#0284c7
+    classDef decision fill:#fef3c7,color:#78350f,stroke:#d97706
+    classDef output fill:#dcfce7,color:#14532d,stroke:#16a34a
+    class A trigger
+    class B,C,E process
+    class D decision
+    class F,G,H output

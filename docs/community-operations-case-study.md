@@ -72,7 +72,7 @@ The AI assistant is not treated as authoritative. If it cannot identify the requ
 
 ## Reliability and data-quality controls
 
-The reconstructed design includes required-field validation, a stable event identifier for duplicate detection, explicit automated-versus-human status values, an error route for malformed payloads, and a manual fallback. These controls are included because a workflow that produces a reply but loses the corresponding operational record is not reliable enough for real use.
+The reconstructed design includes required-field validation, a stable event identifier for duplicate detection, explicit automated-versus-human status values, an error route for malformed payloads, and a manual fallback. These controls are included because a workflow that produces a reply but loses the corresponding operational record is not reliable enough for real use. The Google Sheets/member-activity record and execution-log structures described in this case study are proposed output-contract behavior in the portfolio reconstruction; the current n8n export does not connect to Google Sheets or write live member records.
 
 ## Tools used
 

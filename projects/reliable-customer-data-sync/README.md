@@ -31,6 +31,10 @@ flowchart LR
 | `data/mock-api-pages.json` | Two-page synthetic API response with ten fictional records |
 | `scripts/test_sync.py` | Offline regression harness with no credentials required |
 | `docs/architecture-and-interview-notes.md` | Design explanation and interview talking points |
+| `docs/architecture.mmd` | Source for the architecture diagram |
+| `docs/architecture.png` | Rendered architecture overview |
+| `docs/offline-test-results.png` | Offline test-result screenshot |
+| `docs/sync-run-summary.png` | Synthetic execution-summary screenshot |
 
 ## Verify safely offline
 
@@ -40,7 +44,7 @@ From this directory, run:
 python3 scripts/test_sync.py
 ```
 
-The test harness verifies pagination, one simulated transient retry, creation of new records, updating a changed record, unchanged records on an idempotent rerun, rejection of an invalid record, and the absence of final failures.
+The test harness verifies pagination, one simulated transient retry, creation of new records, updating a changed record, unchanged records on an idempotent rerun, rejection of an invalid record, and the absence of final failures. Retry behavior is intentionally test-harness-only because the exported workflow uses local mock pages rather than a live API request node.
 
 Expected output includes:
 
@@ -58,7 +62,7 @@ PASS  invalid_record
 | Paginated source retrieval | Demonstrated with local mock pages |
 | Schema validation and normalization | Implemented |
 | Idempotent upsert behavior | Implemented with demo static data / offline mock store |
-| Retry behavior | Simulated in the offline harness |
+| Retry behavior | Demonstrated in the offline harness only; the exported workflow documents the handoff but does not call a live API |
 | CRM persistence | Simulated; no live CRM is connected |
 | External API authentication | Intentionally excluded |
 | Customer/member data | Fictional test data only |
@@ -70,3 +74,17 @@ Before using a similar workflow with real data, add authenticated API requests, 
 ## Interview explanation
 
 > I designed a scheduled synchronization workflow that treats the source API and CRM as separate systems with an explicit internal contract. The workflow validates and normalizes every record before an idempotent upsert. It distinguishes created, updated, unchanged, and rejected records, handles a transient page-fetch failure through retry logic, and produces a summary for operational review. The repository is intentionally offline and synthetic so the design can be demonstrated without connecting to customer data or exposing credentials.
+
+## Visual evidence
+
+### Architecture overview
+
+![Scheduled customer data synchronization architecture](docs/architecture.png)
+
+### Offline test results
+
+![Offline synchronization test results](docs/offline-test-results.png)
+
+### Sample run summary
+
+![Synthetic synchronization run summary](docs/sync-run-summary.png)
