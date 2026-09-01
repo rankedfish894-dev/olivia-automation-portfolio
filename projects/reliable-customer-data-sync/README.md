@@ -94,4 +94,4 @@ Before I would use a similar workflow with real data, I would add authenticated 
 
 ![Isolated n8n canvas for the customer data sync workflow](docs/n8n-canvas-screenshot.webp)
 
-This screenshot was captured from the isolated `notfirstname` n8n workspace. The workflow uses mock data only and is not connected to a live API, CRM, or customer dataset.
+This screenshot was captured from an isolated n8n workspace. The workflow uses mock data only and is not connected to a live API, CRM, or customer dataset.
