@@ -1,14 +1,7 @@
-# Test Session Notes
+# Current demo verification
 
-- My authenticated n8n Cloud workspace: Tissuepaper.
-- Workspace instance URL: https://tissuepaper.app.n8n.cloud
-- I imported the Community Operations Automation Demo (Sanitized) workflow.
-- Import method: n8n Actions > Import > From URL.
-- Public source URL: https://raw.githubusercontent.com/rankedfish894-dev/olivia-automation-portfolio/main/workflows/community-operations-demo.json
-- Visible nodes include Twilio Webhook (Demo), Validate and Normalize, Valid Payload?, Classify Request (Mock AI), Known Routine FAQ?, Prepare FAQ Response, Prepare Guild Leader Escalation, and Prepare Validation Error.
-- Workflow is inactive and intended for mock data only.
-- The test webhook returned 404 because the test listener was not successfully armed; no real data was sent.
-- One node was briefly toggled inactive during coordinate testing and was reactivated; current page shows Known Routine FAQ? with Deactivate control, indicating active.
-- Next action: use the n8n editor manually or via reliable UI interaction to arm the webhook test listener, then send a fictional FAQ payload and an unknown-question payload.
+The community-operations workflow is a sanitized portfolio demo that uses fictional data. Its exported workflow is not connected to a live messaging provider, member database, or production community.
 
-Do not add credentials or real member data.
+The repository’s offline test harness was run from the project root with `python3 scripts/test_workflow.py`. All eight tests passed, covering routine FAQs, onboarding, unsupported questions, invalid or missing message text, and duplicate events. These tests exercise the local harness; they do not verify a live n8n webhook or external integration.
+
+The export uses a deterministic mock classifier. Google Sheets-style records are proposed output structures only. No real member data or credentials are required to run the offline tests.

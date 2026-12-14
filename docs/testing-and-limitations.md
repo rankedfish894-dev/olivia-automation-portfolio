@@ -52,14 +52,8 @@ The harness reads only `data/mock-messages.json`, uses synthetic payloads, and v
 Before using a similar design with real data, add webhook signature verification, credential storage through n8n credentials, duplicate-event handling, rate-limit protection, retry and dead-letter behavior, structured logging, access controls, retention rules, privacy review, and an explicit human approval policy for sensitive requests.
 
 
-## Verified n8n test session
+## Test results and scope
 
-I imported the sanitized workflow into my Tissuepaper n8n Cloud workspace and tested it with fictional webhook requests. The first FAQ test exposed a field-mapping issue: the classifier assumed a normalized `message` field, while the simulated Twilio-style payload used `Body` and `From`. The workflow was hardened to accept common Twilio casing and to guard against missing message text before classification.
+The repository’s offline test harness was run with `python3 scripts/test_workflow.py`. All eight local tests passed. They cover routine questions, onboarding, unsupported requests, invalid or missing message text, and duplicate events.
 
-| Test case | Input | Expected route | Observed result |
-|---|---|---|---|
-| Routine FAQ | `Body: How do I join the community?` | Automated FAQ response | After the fix, I reran the workflow and confirmed an HTTP 200 response; it completed and produced one item on the FAQ branch. |
-| Unknown question | `Body: Can you help me with a question outside the FAQ?` | Guild-leader escalation | After I reran the workflow, it returned HTTP 200 without the previous classifier error and routed the request through the escalation branch. |
-| Invalid payload | No `Body` field | Validation error | After I reran the workflow, it returned HTTP 200 without crashing and followed the validation path. |
-
-The workflow remains inactive. The test listener was used only for one-call webhook tests, and the payloads contained fictional phone numbers and message IDs. The current demo uses deterministic mock classification rather than a live LLM, Twilio account, or Google Sheets credential. Those integrations should be added only in a separate test environment.
+These results verify the local harness only. They do not verify a live n8n webhook, Twilio, Google Sheets, or a production community. The exported workflow uses a deterministic mock classifier and remains a sanitized demonstration with fictional data.

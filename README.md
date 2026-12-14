@@ -1,71 +1,64 @@
-# Olivia Olalere — Workflow Automation Portfolio
+# Olivia Olalere — Community Moderation Portfolio
 
-This repository contains **sanitized portfolio projects** demonstrating workflow automation, CRM-style data integration, AI-assisted routing, reliability controls, and technical debugging. The projects use fictional data and are designed for recruiter review and technical interviews.
+**Portfolio focus:** entry-level community moderation and online community support, with workflow automation as a supporting skill.
 
-## Portfolio projects
+This portfolio brings together fictional moderation practice scenarios and a tested community-operations workflow. It is intended to show clear written communication, consistent rule application, careful escalation, documentation, and interest in reliable community support. It does not claim paid moderation experience or represent fictional scenarios as client work.
 
-### 1. Community Operations Automation Stack
+## Start with the moderation samples
 
-An event-driven n8n workflow that receives a messaging event, validates and normalizes the payload, classifies the request, routes approved routine FAQs to an automated-response path, escalates unsupported questions to a guild leader, detects duplicate events, and records a structured outcome.
+### Community moderation practice case study
 
-**Tools and concepts:** n8n, Twilio-style webhook events, Google Sheets-compatible records, JSON, JavaScript, webhooks, conditional routing, human-in-the-loop escalation, validation, and testing.
+A set of fictional situations showing how I would assess reports, apply written rules, respond calmly, protect privacy, document decisions, and escalate safety concerns. These are practice exercises, not real incidents or prior employment.
 
-[Read the case study](docs/community-operations-case-study.md) · [View the before-and-after evidence](screenshots/community-operations-before-after.png) · [Inspect the n8n export](workflows/community-operations-demo.json)
+[Read the moderation practice case study](docs/community-moderation-practice.md)
 
-### 2. Reliable Customer Data Sync Automation
+### Community operations workflow
 
-A scheduled API-to-CRM synchronization design demonstrating pagination, schema validation, provider-field normalization, idempotent upserts, retry behavior, rejected-record handling, and offline regression testing.
+A sanitized n8n demo that validates and routes incoming community messages. It sends only a routine, approved FAQ response in the demo logic and routes unsupported requests to a human. It demonstrates support operations, not automated moderation or real-time community enforcement.
 
-**Tools and concepts:** n8n workflow structure, JSON fixtures, Python testing, API-to-CRM data contracts, idempotency, retries, validation, and operational summaries.
+[Read the workflow case study](docs/community-operations-case-study.md) · [View the workflow evidence](screenshots/community-operations-before-after.png) · [Inspect the n8n export](workflows/community-operations-demo.json)
 
-[Read the project README](projects/reliable-customer-data-sync/README.md) · [View the architecture](projects/reliable-customer-data-sync/docs/architecture.png) · [View offline test results](projects/reliable-customer-data-sync/docs/offline-test-results.png)
+### Reliable customer-data sync
 
-## Workflow preview
+An offline automation project that demonstrates validation, duplicate handling, retry behavior, and operational summaries. It supports the portfolio’s focus on careful records and dependable handovers.
 
-The image below shows the original/debugging state beside the clean final state of the community-operations workflow. This is a **before-and-after debugging progression**, not two separate production systems. The final workflow remains inactive and uses fictional data only.
+[Read the project](projects/reliable-customer-data-sync/README.md)
 
-![n8n workflow debugging progression](screenshots/community-operations-before-after.png)
+## Relevant skills shown
 
-## Start here
+- Apply a written rule to a specific behavior and explain the action without escalating conflict.
+- Use neutral, respectful language in public replies.
+- Refer uncertain, sensitive, or safety-related cases to a human lead.
+- Keep case notes factual and limited to information needed for follow-up.
+- Test workflows against ordinary, unsupported, invalid, and duplicate inputs.
+- Distinguish a demo, a proposed integration, and a live system.
 
-For the fastest recruiter review, open the two project summaries first, then inspect the supporting evidence:
+The moderation examples are fictional exercises. The automation demos use synthetic data and do not connect to live communities, member accounts, or production moderation systems.
 
-1. [Community Operations case study](docs/community-operations-case-study.md)
-2. [Reliable Customer Data Sync project](projects/reliable-customer-data-sync/README.md)
-3. [Debugging case study](docs/debugging-case-study.md)
-4. [Testing and limitations](docs/testing-and-limitations.md)
-5. [Community Operations n8n export](workflows/community-operations-demo.json)
-6. [Customer Data Sync n8n export](projects/reliable-customer-data-sync/workflows/reliable-customer-data-sync-demo.json)
-7. [Mock message fixtures](data/mock-messages.json)
-8. [Architecture diagram](diagrams/community-operations-architecture.png)
+## Technical project evidence
 
-## Technical strengths demonstrated
+- [Community operations case study](docs/community-operations-case-study.md)
+- [Debugging case study](docs/debugging-case-study.md)
+- [Testing and limitations](docs/testing-and-limitations.md)
+- [Community operations workflow export](workflows/community-operations-demo.json)
+- [Mock message fixtures](data/mock-messages.json)
+- [Community operations architecture](diagrams/community-operations-architecture.png)
 
-The projects demonstrate visual workflow design, webhook intake, scheduled automation, API and CRM integration concepts, data normalization, schema validation, conditional routing, human escalation, duplicate-event handling, idempotent synchronization, retry design, offline regression testing, debugging, documentation, and production-hardening awareness.
-
-## How to review safely
-
-The workflow exports can be imported into a test n8n instance. The sample fixtures and offline harnesses require no credentials. The repository does not connect to real Twilio, Gemini, Google Sheets, CRM, customer, or member systems.
-
-For the community-operations demo, run:
+Run the offline community-operations tests from the repository root:
 
 ```bash
 python3 scripts/test_workflow.py
 ```
 
-For the customer-data-sync demo, run:
+Run the offline customer-data-sync tests:
 
 ```bash
 cd projects/reliable-customer-data-sync
 python3 scripts/test_sync.py
 ```
 
-## Data and safety statement
+## About
 
-This is a **sanitized portfolio reconstruction**. It contains no real member records, private conversations, production credentials, or confidential organization-specific information. All names, phone numbers, messages, event identifiers, records, and examples are fictional.
+**Olivia Olalere** · Owerri, Nigeria (GMT+1) · Available for remote work
 
-## Author
-
-**Olivia Olalere**  
-Workflow Automation & CRM Integration Specialist  
-Owerri, Nigeria (GMT+1) · Available for remote work
+Portfolio positioning: **Community moderation and online community support candidate**. Workflow automation and CRM integration are supporting technical interests.

@@ -82,13 +82,8 @@ The primary tools are **n8n, Twilio-style webhook events, Google Sheets-style re
 
 > I used n8n as the orchestration layer. Incoming messaging events were normalized and validated before classification. Routine requests followed an approved response path, while unknown or unsupported questions were escalated to a human guild leader. I kept the operational record separate from the response logic and added error handling, structured statuses, and a fallback path so that an AI failure would not silently lose a member request.
 
-## Honest scope statement
+## Scope and test evidence
 
-This repository demonstrates the workflow architecture, data model, routing logic, tests, and documentation. It is not presented as a live production connection to Twilio or Google Sheets unless those integrations are explicitly configured and tested in a separate sandbox.
+This repository demonstrates workflow structure, routing logic, synthetic fixtures, local tests, and documentation. The export is not connected to Twilio, Google Sheets, or a production community. It uses a deterministic mock classifier and does not make real moderation decisions.
 
-
-## Verified demo execution
-
-I imported the workflow into my Tissuepaper n8n Cloud workspace and tested it using fictional Twilio-style webhook payloads. The first execution exposed a realistic integration issue: provider payload field names did not match the classifier’s expected normalized field. The workflow was then corrected to map `Body`, `Message`, and `text` into a stable `message` field, map `From` into `sender`, and safely handle missing message content.
-
-After the fix, I reran the workflow and confirmed HTTP 200 responses for a routine FAQ request, an unsupported question, and an invalid payload. The FAQ request reached the automated-response branch, the unsupported question reached the guild-leader escalation branch, and the invalid request reached the validation-error branch without crashing. This test session is evidence of a working sanitized demonstration, not a claim of a live production Twilio or Google Sheets deployment.
+The reproducible evidence is the offline harness in `scripts/test_workflow.py`. It covers routine questions, unsupported requests, invalid payloads, and duplicate events. Run it from the repository root as described in [Testing and limitations](testing-and-limitations.md). The local tests do not verify a live n8n webhook or an external service integration.
