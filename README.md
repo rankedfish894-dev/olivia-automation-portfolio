@@ -1,41 +1,44 @@
 # Olivia Olalere — Community Moderation Portfolio
 
-**Portfolio focus:** entry-level community moderation and online community support, with workflow automation as a supporting skill.
+**Community Moderator · Part-time · Anonymous gaming guild · Discord**
 
-This portfolio brings together fictional moderation practice scenarios and a tested community-operations workflow. It is intended to show clear written communication, consistent rule application, careful escalation, documentation, and interest in reliable community support. It does not claim paid moderation experience or represent fictional scenarios as client work.
+**December 2023–March 2026 · Four-person moderation team**
 
-## Start with the moderation samples
+I supported moderation in a gaming guild’s Discord community and used n8n to assist my moderation work. My experience included following the team’s written escalation procedures for serious reports, keeping sensitive cases out of public chat, and handing final decisions to guild leadership.
 
-### Community moderation practice case study
+## Past employment
 
-A set of fictional situations showing how I would assess reports, apply written rules, respond calmly, protect privacy, document decisions, and escalate safety concerns. These are practice exercises, not real incidents or prior employment.
+The team’s moderation scope included harmful content and real-world threats, scams and account-compromise attempts, targeted harassment and guild conflicts, staff-misconduct complaints, cheating or exploit accusations, and major disputes or ban appeals.
 
-[Read the moderation practice case study](docs/community-moderation-practice.md)
+For serious reports, the team procedure focused on limiting further harm, moving discussion to a private staff channel, preserving relevant evidence, recording a concise incident summary, and notifying the appropriate leader. Temporary timeouts were used within the written procedure when needed. Guild leadership retained final authority on major sanctions and appeals.
+
+[Read the anonymized experience and escalation workflow](docs/community-moderation-practice.md)
+
+## Supporting technical portfolio
 
 ### Community operations workflow
 
-A sanitized n8n demo that validates and routes incoming community messages. It sends only a routine, approved FAQ response in the demo logic and routes unsupported requests to a human. It demonstrates support operations, not automated moderation or real-time community enforcement.
+A separate, sanitized n8n demo that validates and routes fictional support messages. It demonstrates workflow concepts and is not presented as a production system used by the guild.
 
 [Read the workflow case study](docs/community-operations-case-study.md) · [View the workflow evidence](screenshots/community-operations-before-after.png) · [Inspect the n8n export](workflows/community-operations-demo.json)
 
 ### Reliable customer-data sync
 
-An offline automation project that demonstrates validation, duplicate handling, retry behavior, and operational summaries. It supports the portfolio’s focus on careful records and dependable handovers.
+An offline automation project demonstrating validation, duplicate handling, retry behavior, and operational summaries.
 
 [Read the project](projects/reliable-customer-data-sync/README.md)
 
-## Relevant skills shown
+## Relevant strengths
 
-- Apply a written rule to a specific behavior and explain the action without escalating conflict.
-- Use neutral, respectful language in public replies.
-- Refer uncertain, sensitive, or safety-related cases to a human lead.
-- Keep case notes factual and limited to information needed for follow-up.
-- Test workflows against ordinary, unsupported, invalid, and duplicate inputs.
-- Distinguish a demo, a proposed integration, and a live system.
+- Worked as part of a four-person moderation team in a gaming community.
+- Followed written procedures for escalation, evidence handling, and leadership handoff.
+- Used n8n to assist moderation work.
+- Kept high-impact reports and staff complaints out of public discussion.
+- Supported consistent handling of scams, harassment, harmful content, disputes, and appeals.
 
-The moderation examples are fictional exercises. The automation demos use synthetic data and do not connect to live communities, member accounts, or production moderation systems.
+## Project evidence and tests
 
-## Technical project evidence
+The automation projects use synthetic data and are separate from the moderation role. They do not connect to a live community or member accounts.
 
 - [Community operations case study](docs/community-operations-case-study.md)
 - [Debugging case study](docs/debugging-case-study.md)
@@ -61,4 +64,4 @@ python3 scripts/test_sync.py
 
 **Olivia Olalere** · Owerri, Nigeria (GMT+1) · Available for remote work
 
-Portfolio positioning: **Community moderation and online community support candidate**. Workflow automation and CRM integration are supporting technical interests.
+Portfolio focus: **community moderation and online community support**, supported by workflow automation experience.

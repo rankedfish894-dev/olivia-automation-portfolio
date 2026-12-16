@@ -1,74 +1,57 @@
-# Community moderation practice case study
+# Community moderation experience
 
-## Purpose
+## Role
 
-These fictional exercises show how I would approach common community reports in a part-time community moderator or online community support role. They are practice scenarios, not real incidents, client work, or evidence of past moderation employment. In a real role, I would follow the employer’s current rules, escalation paths, and record-keeping requirements.
+**Community Moderator, part-time**
 
-## My basic review process
+**Anonymous gaming guild · Discord**
 
-1. Read the report and the relevant rule before acting.
-2. Review only the context needed to understand the behavior.
-3. Separate observable behavior from assumptions about intent.
-4. Take the least disruptive action that addresses the rule, within my permissions.
-5. Explain routine decisions calmly and briefly.
-6. Escalate threats, private-information exposure, credible safety concerns, or unclear high-impact cases to the designated lead.
-7. Record the action and reason using the approved internal system, with no unnecessary personal details.
+**December 2023–March 2026**
 
-## Scenario 1: repeated promotional spam
+**Four-person moderation team**
 
-**Situation:** A new account posts the same promotional link in several discussion channels. The community rules prohibit unsolicited promotion.
+I supported moderation in a gaming guild’s Discord community and used n8n to assist my moderation work. The guild and member identities are kept anonymous. The incidents and evidence in this portfolio are not reproduced from private member cases.
 
-**Decision:** Remove or hide the repeated posts if that action is within my permissions. Send the standard warning. Record the rule and action. If the account repeats the behavior or the link appears unsafe, escalate it to the lead rather than improvising a stronger penalty.
+## Moderation scope
 
-**Sample public response:** “I’ve removed the repeated promotional posts because this space does not allow unsolicited advertising. Please review the community rules before posting again. If you think this was a mistake, contact the moderation team.”
+The team handled reports involving:
 
-**What I would document:** Case reference, rule applied, number of posts removed, warning sent, and whether the issue needs follow-up. I would not copy the link into a public reply.
+- High-impact rule violations, including hate speech, slurs, doxxing, NSFW content, and threats of real-world harm.
+- Scams and account-compromise risks, such as phishing links, fake giveaways, and suspicious account-trading pitches.
+- Targeted harassment, public arguments, and conflicts that threatened guild morale.
+- Complaints about possible misconduct by moderators or guild officers.
+- Cheating and exploit allegations that could expose the guild to wider penalties.
+- Ban appeals and major disputes requiring leadership review.
 
-## Scenario 2: argument turning into personal attacks
+## Serious-incident procedure
 
-**Situation:** Two members disagree about a game update. The discussion shifts from criticism of the update to insults directed at each other.
+For high-impact reports, the team’s written procedure was to contain the immediate issue, move discussion out of public chat, preserve relevant evidence, log the case for leadership, and hand off the final decision. I followed the team’s procedure and authority boundaries rather than deciding major sanctions alone.
 
-**Decision:** Address the personal attacks, not the disagreement itself. Ask both members to stop targeting one another and return to discussing the topic. Apply the same rule consistently. If the behavior continues, document the additional examples and ask a senior moderator to review any sanction beyond my authority.
+1. **Contain immediate harm.** Where safe and allowed, capture the required evidence with its timestamp and user ID before removing malicious links or NSFW content. If evidence capture would prolong exposure, remove the content and record the available case details under the team’s procedure. Use an authorized temporary timeout when needed, generally 1–24 hours while leadership reviews the case.
+2. **Move the discussion to a private channel.** Keep sensitive cases out of general chat and avoid public arguments with the person involved.
+3. **Log and notify leadership.** Share a brief, factual summary and approved evidence reference in the private staff escalation channel. Tag the appropriate leader.
+4. **Hand off the final decision.** Leadership determines major sanctions, staff complaints, cheating disputes, and ban appeals. The moderator provides context and then steps back from the decision.
 
-**Sample public response:** “Please keep the discussion focused on the update and avoid personal attacks. You can disagree with an idea without insulting another member. Further personal attacks may be reviewed under the community rules.”
+## Escalation report format
 
-**What I would document:** The relevant messages, the rule, the reminder given, and any repeated behavior. I would avoid labelling either member as a “troll” or deciding who is right about the game.
+The team used a concise report structure so a leader could review the issue without relying on rumors or public discussion:
 
-## Scenario 3: possible threat or private information
+```text
+Case reference: [internal case ID]
+User(s) involved: [user name and platform ID, in the private staff record]
+Issue / rule: [e.g., scam link, severe harassment, guild dispute]
+Action taken: [e.g., content removed, temporary timeout applied]
+Summary: [one or two factual sentences describing what happened]
+Evidence: [approved message links or restricted evidence reference]
+Recommended next step: [recommendation for leadership review, not a final verdict]
+```
 
-**Situation:** A report says a post contains someone’s phone number and a threat. The details are not yet verified.
+This is a blank template, not a record of an actual incident. Member identifiers, screenshots, and private messages are not included in the public portfolio.
 
-**Decision:** Treat it as urgent. Follow the community’s safety procedure, limit further exposure if my role permits, and alert the designated safety lead immediately. Preserve only the evidence required through approved internal tools. Do not repost the information, investigate the person independently, or promise an outcome I cannot control.
+## Use of n8n
 
-**Sample response to the reporter:** “Thank you for reporting this. I’m sending it to the moderation lead for urgent review. Please don’t repost the information publicly. If you believe someone is in immediate danger, use the appropriate local emergency service.”
+I used n8n to assist my moderation work. I have not described specific automations here because the public portfolio does not document the exact guild workflow. The n8n community-operations project elsewhere in this repository is a separate sanitized demo using fictional data; it is not represented as the guild’s live system.
 
-**What I would document:** A restricted case reference, the content location, time reported, action taken, and who was notified. Sensitive details belong only in the approved restricted system.
+## How I work within the team
 
-## Scenario 4: member appeals a warning
-
-**Situation:** A member says a warning was unfair and asks for another review.
-
-**Decision:** Acknowledge the appeal without arguing in public. Review the specific rule and the recorded action. If I issued the original warning, the policy requires independent review, or I am unsure, route it to another moderator. Do not promise that the decision will be reversed.
-
-**Sample response:** “Thanks for asking for a review. I’ve sent the warning and the relevant context to another moderator for a second look. We’ll follow up through the usual channel.”
-
-**What I would document:** Appeal received, reviewer assigned, relevant rule, and the final outcome once decided. I would keep the discussion out of the public thread where possible.
-
-## Example internal note
-
-> **Case:** CM-104 (fictional)  
-> **Issue:** Repeated unsolicited promotion in three channels.  
-> **Rule:** No unsolicited advertising.  
-> **Action:** Posts hidden; standard warning sent at 14:10 UTC.  
-> **Follow-up:** Escalate to the lead if it repeats.  
-> **Personal data:** None copied into this note.
-
-A real team may require different fields or retention periods. I would use its approved system and only record what is necessary for review.
-
-## Boundaries
-
-A moderator should not make up rules, retaliate, disclose private reports, or treat an automated label as proof. Automation can help organize routine support requests, but a person should assess context before taking consequential moderation action. I would escalate any case that involves credible danger, private information, discriminatory abuse, uncertainty about policy, or a decision outside my permissions.
-
-## How this connects to the technical projects
-
-The community-operations workflow in this repository demonstrates message validation and routing for mock support requests. It is separate from these moderation exercises. It does not judge real members, remove content, or issue moderation penalties. The local tests verify workflow behavior only; they do not measure the quality of human moderation decisions.
+I aim to keep the response factual, protect private reports, follow the written rules, and escalate cases that need a leader’s authority. For staff-misconduct complaints, high-impact safety issues, cheating allegations, and major appeals, I pass the case to leadership instead of making the final ruling myself.
